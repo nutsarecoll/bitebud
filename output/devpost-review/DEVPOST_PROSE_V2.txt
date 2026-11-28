@@ -1,0 +1,91 @@
+BiteBud
+
+Prepared November 27, 2026. Local preparation copy. The revised text is staged in the project editor, but this revision has not been saved publicly or submitted to a hackathon.
+
+ELEVATOR PITCH
+
+BiteBud is a smart teether project that helps parents follow chewing patterns. We have a working pressure-sensor demo and are developing sensing across the soft cover.
+
+ABOUT THE PROJECT
+
+## Inspiration
+
+BiteBud started because one of our teammates saw how hard it was for his cousin's mother to understand why her teething baby was uncomfortable. The baby could cry and chew on things, but could not explain what was wrong. We started wondering whether a teether could help parents notice changes in their baby's chewing routine instead of trying to remember every little detail.
+
+That became the idea behind BiteBud: take something familiar and add a way to collect useful information. We want parents to have a clearer picture of how their baby is chewing, while keeping the experience simple.
+
+## What it does
+
+BiteBud is a smart infant teether concept connected to a dashboard. The goal is to track how often a baby chews, how long the activity lasts, and its relative intensity. Eventually, we want caregivers to be able to look back at those patterns and see what has changed.
+
+Right now, our working hardware is a tabletop prototype. An Arduino Nano ESP32 reads a pressure sensor and sends the readings to our local dashboard. When we press the sensor, the dashboard shows the activity and records press events, their duration, and relative intensity. We use hand presses and controlled loads during development; we have not tested it with babies.
+
+Our next design is U-shaped, with a soft chewing cover, an orange handle, and an electronics compartment outside the chewing area. We are working toward sensing across that cover so we can investigate which broad region is being pressed. That would add location information to the measurements we already collect.
+
+BiteBud cannot currently tell us how much pain a baby feels or diagnose teething or illness. The prototype is for tabletop demonstrations and has not been validated for use in anyone's mouth.
+
+## How we built it
+
+We started by getting one real pressure sensor working before trying to build the full teether. Our first setup uses a Tekscan FlexiForce A201 sensor, an Arduino Nano ESP32, a breadboard, and a voltage-divider circuit. The board reads the sensor through an analog input, smooths the readings, and sends them over local Wi-Fi to the dashboard.
+
+We built the web interface with React, JavaScript/TypeScript, CSS, and Vite, with Node.js and Express handling the local API. The dashboard turns the readings into a pressure graph and session information. We use calibration and separate press and release thresholds to help keep small changes in the signal from becoming extra events.
+
+Calibration taught us a lot about the physical setup. We first tried a cardboard piece to apply loads, but it compressed and shifted, which made the readings inconsistent. We switched to a small metal puck centered on the sensor and recorded several known loads. In one separate 500 g check, the result was about 2% below the reference. That was a result for that particular setup, not an accuracy rating for the whole product.
+
+For the next version, we chose to investigate one continuous sheet of Velostat under the soft cover, rather than several separate packaged force sensors. Velostat is a resistive film that responds to pressure. Four sensing electrodes and one shared opposing electrode give us four reading channels, connected to A0-A3 on the Nano. This version is designed to send readings over USB to the local pressure-map interface.
+
+We have prepared the firmware, wiring diagram, cut template, build instructions, and local interface for that version. The firmware compiles, and the software passed 23 automated checks and a browser simulation of regional readings and event counting. The physical four-region assembly still needs to be built and checked. Its simulation and hardware modes stay separate so example data cannot be mistaken for a real sensor test.
+
+## Challenges we ran into
+
+One of our biggest challenges was getting consistent readings. The way pressure reaches the sensor matters: the contact area, backing, cover, and position can all change the response. We learned that a good-looking graph is only useful if we understand how the measurement was made.
+
+Sensing across the whole cover adds another challenge. Pressure can spread through the soft material, and nearby channels can respond to the same press. One continuous sheet does not automatically tell us an exact bite location. Our first target is to distinguish four broad regions reliably and show when a contact is too mixed to identify clearly.
+
+We also had to think about cost and the actual purpose of the product. Adding more sensors and features can make the build harder without making it more useful to parents. We are keeping our next step focused on the teether and on information we can explain and measure.
+
+A future infant product will also need appropriate materials, durable construction, sealed electronics, cleaning provisions, and professional safety evaluation. Those are still development requirements. Our CAD designs and soft-cover concept do not establish that the prototype is safe for infant use.
+
+## Accomplishments that we're proud of
+
+Getting the physical sensor to send real readings to the dashboard was a big step for us. It turned BiteBud from something we could describe into something we could demonstrate. We also documented the wiring and calibration so we could understand what worked and repeat the setup.
+
+We created assembled and exploded CAD views to explain how the proposed teether fits together. More recently, we prepared the next continuous-sheet sensing design and its local software, giving us a clear build to work toward.
+
+We also earned a Top 10 placement at a school-led competition and pitched our idea to experts in IT, healthcare, and engineering. Explaining the project and answering their questions helped us see which parts needed more evidence and a clearer explanation.
+
+## What we learned
+
+We learned that making a prototype work means connecting the hardware, software, and physical design. Something as small as changing the material that presses on a sensor can affect the result. We also learned to separate what we have demonstrated from what we hope the product will do later.
+
+As a team, we got better at dividing work, researching alternatives, making design decisions, and presenting our reasoning. Looking at related products and inventions helped us understand that we need to show why our approach would be useful, rather than assume that the idea is completely new.
+
+## What's next for BiteBud
+
+Our next step is to assemble the continuous-sheet prototype and repeatedly press known locations through the proposed soft cover. We want to measure how often it identifies the right region, whether it misses or adds events, and how much the readings change over time. Those results will guide changes to the electrode layout, backing, and calibration.
+
+We also want feedback from parents and baby-care professionals on whether the summaries answer a useful question. We can start those conversations with drawings and tabletop demonstrations. After we understand the sensing and caregiver needs better, we can decide whether personalized baseline summaries or an AI feature would add value.
+
+Our immediate goal is a repeatable demonstration of regional pressure sensing. Developing an infant-ready product would come later, with professional guidance and the appropriate material, construction, and safety evaluations.
+
+## Current demo and project history
+
+The public website includes a concept app preview with example data. The single-sensor dashboard shows live measurements while our demonstration hardware and bridge are connected; otherwise it can show a waiting state. The newer four-region interface is currently local development work and is not on the public website.
+
+BiteBud began before the STEM2Connect hackathon. Our single-sensor bench setup and its original dashboard were already working before October 11, 2026. Our development record places the four-region firmware, local pressure-map software, build materials, and software checks during the event period. We are continuing to improve the explanation and submission materials. This is an existing project with further development, not a project started from scratch for the event.
+
+## How we used AI
+
+We used Codex to help develop code, draft documentation, and prepare prototype materials, including concept illustrations. The firmware was compiled and the local software was checked with automated tests and a browser simulation. We still need to assemble and check the new sensing hardware and gather caregiver feedback.
+
+AI-generated interpretation of infant chewing is not a working, validated feature today. The cover image is an AI-generated concept illustration of the proposed design, not a photograph of an assembled or safety-tested product.
+
+IMAGE CAPTIONS
+
+Cover: BiteBud concept illustration. The proposed design is shown here; the current working hardware is a tabletop sensor prototype. Image created with AI assistance.
+
+Bench photo: Early pressure-sensor setup used for tabletop demonstrations.
+
+Assembled CAD: Our proposed U-shaped teether, handle, and electronics housing.
+
+Exploded CAD: How the proposed cover, sensing area, and electronics fit together. Concept design, not a completed product.

@@ -1,0 +1,42 @@
+BiteBud submission preparation
+November 27, 2026. Preparation only. No hackathon entry has been submitted, no new registration has been completed, and the revised prose has not been saved publicly in this turn.
+
+Writing and image
+
+DEVPOST_PROSE_V2.txt contains the complete new version in paragraphs, with no bullet or numbered lists. It covers the seven standard story topics, plus the current demo, project history, and AI assistance. The writing uses a direct team voice and keeps the actual build details. The ambiguous “1500+” competition number remains omitted. The Top 10 result comes from the team's existing description and should be checked against the original competition record before an entry is finalized.
+
+bitebud-submission-cover.png is a 1536 by 1024 concept illustration prepared using the built-in image-generation tool. Its text reads “BiteBud,” “Understanding little chewing routines.” and “Concept illustration · Tabletop prototype in development.” It is approximately 1.91 MB, below Devpost's displayed 5 MB image limit, and has the recommended 3:2 aspect ratio. The generation prompt is saved in SUBMISSION_IMAGE_PROMPT.txt. The image has not been uploaded in this turn.
+
+STEM2Connect requirements
+
+The current official deadline is November 29, 2026, at 11:59 PM EST. Registration is rolling until that deadline. Existing projects are explicitly allowed if the description identifies prior work and work completed during the event. The Healthcare track is the relevant choice for BiteBud. Students must be at least 13 and enrolled in school; minors need parent or guardian permission. Every team member needs to be part of the Devpost entry. The additional registration form on the organizer's website is optional but strongly recommended.
+
+The entry needs a completed project description, the selected track, a public GitHub repository with source and a usable README, a working demonstration accessible to judges or shown in a demo video, and a YouTube or Vimeo video no longer than six minutes. The video may be public or unlisted. The submitted demo video counts as the prerecorded presentation. A second presentation upload and the December 1 live Demo Day are not required. The rules do not list a separate PDF, slide deck, business plan, or Lean Canvas as mandatory.
+
+AI assistance must be described in the Devpost entry and README. An integrated AI feature is strongly recommended, and the rules describe an exception for participants who lack API credits. BiteBud does not currently have validated AI chewing interpretation. Do not claim that a working AI feature exists or claim the API-credit exception without checking that it actually applies to the team.
+
+What is ready
+
+The prose draft and cover image are ready for review. The original sensor hardware and software have a recorded working bench demonstration. The GitHub repository can now be read from the public web, contrary to the older workflow note describing it as private. No visibility setting was changed during this preparation. The public repository README explains local setup and hardware flow.
+
+The existing video at https://www.youtube.com/watch?v=Bpg37Lp-37A opened in Chrome and its player reported a length of 2 minutes 40 seconds. Its title is “BiteBud Demo for VoltHacks Hackathon.” It fits the six-minute limit by duration. The video did not offer closed captions and no description had been added. The complete narration and demonstration were not reviewed, so its content is not yet approved as matching the new entry. Reusing an existing video is not automatically ruled out by the published submission requirements; its demonstration still needs to be accurate and relevant.
+
+What still needs attention
+
+Review the existing video from beginning to end. It should show the actual sensor and dashboard responding, identify the tabletop stage, avoid unsupported pain, oral-health, AI, or safety claims, and distinguish the proposed regional sensing design from completed hardware. If it already does that, a second video may not be necessary. Otherwise, record a short update using DEMO_SCRIPT.txt. An image or CAD walkthrough alone will not meet the working-solution requirement.
+
+The public README needs the same AI-assistance disclosure as the story. README_AI_DISCLOSURE.txt contains draft text for that addition. The newer four-region dashboard and API remain local under the user's instruction not to push the website. If that interface is demonstrated in an eventual entry, the public-source requirement needs to be resolved before submission. The existing public bench prototype can instead be the demonstrated project, with the four-region interface identified as unpublished further development.
+
+Confirm the school competition name and Top 10 result, check each teammate's contribution, have each member join the eventual event entry, and obtain required guardian permission. These are personal/team facts and consent that should not be invented. No consent boxes, legal terms, team invitations, or entry forms have been submitted.
+
+Official rules
+
+https://stem2connect-online-hackathon.devpost.com/rules
+
+Event and requirements
+
+https://stem2connect-online-hackathon.devpost.com/
+
+Current public source
+
+https://github.com/nutsarecoll/bitebud

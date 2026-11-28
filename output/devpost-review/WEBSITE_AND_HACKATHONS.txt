@@ -1,0 +1,81 @@
+BiteBud website review and hackathon shortlist
+Checked November 27, 2026 (America/New_York).
+
+LIVE WEBSITE REVIEW
+Reviewed https://bitebud.vercel.app/ and /contact and /bitebud in the signed-in user's Chrome, plus the local source for supporting details. This was a content and usability review, not a full performance, mobile, security, or accessibility audit. No website code was changed or deployed.
+
+1. Refocus the homepage on the teether.
+Observed: the main headline says BiteBud connects teether and cap patterns. The hero, flow, benefits, and footer promote crying, head movement, and skin temperature. That conflicts with the team's current teether-only focus.
+Proposed headline: “A clearer picture of little chewing routines.”
+Proposed description: “We're exploring how a soft teether could help caregivers follow chewing frequency, duration, and relative intensity.”
+Keep the cap out of the primary promise until it has a distinct, supported development plan.
+
+2. Replace the waitlist destination.
+Observed: Join Waitlist on /contact targets mailto:hello@bitebud.example?subject=BiteBud%20waitlist. This is a placeholder, not a working signup system.
+Use a verified project inbox or a real minimal signup form once the team chooses the destination. For now, a “Share feedback” action to a verified inbox would match the actual stage better than pilot access language.
+
+3. Make the public demo useful without the hardware online.
+Observed: /bitebud showed waiting states, zero metrics, and no visible public demo-start control, although the introductory copy says visitors can try a demo. It explains that the demo Mac must be connected.
+Add a separate, clearly labeled sample replay or simulation. Show the source and last-received time. A disconnected device should show em dashes or “No data” rather than numbers that could look like measured zero pressure. Keep all public demo actions away from hardware calibration/reset controls.
+
+4. Add a visible progress strip.
+Built: original A201 + Nano bench prototype and dashboard.
+In development: continuous film with four reading regions; firmware and local interface prepared.
+Next: repeated physical location/load tests and caregiver interviews.
+Label the original and proposed sensors distinctly so visitors do not confuse the old single-disc CAD illustration with the proposed film stack.
+
+5. Simplify the homepage structure and navigation.
+Suggested order: clear teether promise; short working demo; current prototype evidence; simple sensor-to-dashboard explanation; near-term milestones; feedback contact.
+Suggested navigation: How it works, Prototype, Progress, FAQ, Contact.
+Replace “View BiteBud project” with the more descriptive “Explore sensor demo.” Put the large 3D concept below the working demonstration and include a labeled concept image fallback.
+
+6. Label the app preview consistently.
+Observed: marketing copy describes AI and seven-day baselines, while the preview source uses generated/example data and mock notification rules.
+Use an always-visible “Concept preview · example data” label. Describe future baseline analysis as planned. Link to the actual prototype record, rather than implying the mock child profile reflects hardware measurements.
+
+7. Make the safety page address the physical prototype.
+Current marketing safety content centers on calm wording and notification philosophy. Add the concrete development status: tabletop only; materials and sealing not validated for oral use; no infant tests; no pain, fever, or diagnostic interpretation. Mention the next engineering evaluations in plain language.
+
+8. Replace investor-oriented filler with evidence.
+Replace “investor-demo ready,” “premium infant pattern tracking,” and vague pilot promises with a build timeline, actual bench photo, known limitations, and a short explanation of what the team wants feedback on. Retain the calm colors and clear dashboard layout.
+
+VISUAL DIRECTIONS
+Two inline previews were prepared: Parent first (simple teether story and a labeled sample interaction) and Evidence first (engineering flow and demonstrated vs pending work). They are proposals only, not the deployed website.
+
+HACKATHONS — ONLINE OPTIONS FOR A HIGH SCHOOL TEAM
+These are a shortlist, not registrations or guarantees of acceptance. The strongest screening issue is reuse of a project that already exists. Each team member must satisfy the event rules; minors may need guardian consent. No accounts, forms, or entries were submitted.
+
+1. STEM2Connect AI Hackathon — strongest immediate match
+Deadline: November 29, 2026, 11:59 PM EST. Rolling registration until that deadline.
+Eligibility: enrolled students age 13+; solo or up to six people; guardian permission for minors.
+Fit: Healthcare track. Previously built projects explicitly allowed with disclosure of prior and event-period work. Requires a working demonstration, public source repository, completed description, and video up to six minutes. AI coding assistance must be disclosed; an integrated AI feature is recommended, with a stated exception when API credits are unavailable. Don't imply the current teether has validated AI interpretation.
+Action: check that the team can provide public source or an appropriately scoped public release, since the workflow notes describe the current repository as private. Changing visibility is a separate team decision. Record a working bench demo or accurately labeled software demonstration.
+Official rules: https://stem2connect-online-hackathon.devpost.com/rules
+Event: https://stem2connect-online-hackathon.devpost.com/
+
+2. CSC Winter Sparkathon — conditional, very soon
+Eligibility: high school students ages 13–18; solo or up to four.
+Fit: caregiver support can fit the theme. Physical gadgets and design prototypes are allowed. Significant development must occur during the official period, and pre-existing work and AI assistance must be disclosed. Review the dated commit record before claiming event-period work.
+Timing conflict: Devpost's banner says November 30 at 12:00 AM PST (3:00 AM EST), while rules prose says November 30 at 12:00 PM Pacific; dates also describe an October 29–November 29 build period. Use the earlier displayed cutoff; aim to finish November 29 rather than relying on noon November 30. Ask organizers to resolve the mismatch before relying on a later cutoff.
+Official rules: https://csc-winter-sparkathon.devpost.com/rules
+Event: https://csc-winter-sparkathon.devpost.com/
+
+3. AI for Human Impact: A Global BASIS Hackathon — future build opportunity
+Registration closes January 16, 2027. Build February 6–12, 2027; rules say deadline midnight PT at the end of February 12 (February 13, 3:00 AM EST). Teams of 2–4 high school students in grades 9–12 worldwide. Each participant needs a school-issued email and minors need guardian permission.
+Fit: AI + Health, if a substantial new build happens during the build week, with pre-existing assets disclosed. Meaningful AI must be central and at least one actual intended user must give design/testing/feedback input with evidence. The existing BiteBud prototype alone is not sufficient. Caregiver feedback can use mockups or a tabletop demonstration; infant testing is unnecessary for that feedback requirement.
+Official rules: https://basisglobalhackathon.devpost.com/rules
+Official organizer site: https://basisglobalhacks.com/
+
+OTHER EVENTS SCREENED — EXISTING BITEBUD IS NOT ELIGIBLE AS-IS
+
+Cosmo Hacks 2026: free online student event, age 13+, teams up to four; build December 19, 2026, 10:00 AM CST through January 18, 2027, 4:00 PM CST. Rules require projects to be created during that window. No confirmed permission to reuse BiteBud; do not submit it as a fresh project. Older directories list a December 18–21 event; the current official Devpost dates are different.
+Rules: https://cosmohacks.devpost.com/rules
+
+Hack The Cure: December 27, 2026–January 3, 2027; online ages 13–18, up to four, Maternal, Child & Reproductive Health track. Strong topic fit, but its FAQ explicitly rejects projects completed before opening day. Existing BiteBud cannot be entered as-is.
+Official site and FAQ: https://www.hackthecure.world/
+
+HackOut! 2027: online, high school grades 9–12, ages 13–18, teams of 2–4; registration closes January 1, 2027 at 12:00 AM EST (finish by December 31). Builds run January 1–31. Biomedical is relevant, but the official rules explicitly exclude projects that existed before the event. Do not rebrand or recreate the same prior project to evade this rule.
+Rules: https://hackout-branchout.devpost.com/rules
+
+RECOMMENDED ORDER
+Prepare STEM2Connect first because it explicitly permits existing projects. Consider CSC only if the timeline and substantial new work qualify. Register for BASIS only with a real plan for a substantial AI-centered February build and caregiver feedback. Confirm any ambiguous reuse policy with organizers; no messages have been sent.

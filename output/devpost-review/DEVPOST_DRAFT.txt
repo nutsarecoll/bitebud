@@ -1,0 +1,112 @@
+BiteBud — proposed Devpost update
+Prepared November 27, 2026. Entered into the Devpost edit form; not saved publicly.
+Project: https://devpost.com/software/bitebud-nocpyr
+
+ELEVATOR PITCH
+A smart infant teether prototype that turns pressure readings into chewing-pattern insights, with a live dashboard and a continuous-sheet sensing design in development.
+
+BUILT WITH
+arduino, c++, react, javascript, typescript, node.js, express.js, vite, css, vercel, codex
+
+STORY (Markdown for Devpost)
+
+## Inspiration
+
+BiteBud started with a family experience: one teammate watched his cousin's mother struggle to understand why her teething baby was uncomfortable and crying. Babies cannot explain what they feel, and chewing or crying alone can be difficult to interpret. We wanted to explore whether a familiar object, a teether, could also help caregivers keep track of changing chewing routines.
+
+Our question is simple: can we turn pressure readings into useful, understandable information without asking parents to interpret a stream of raw numbers?
+
+## What it does
+
+BiteBud is an early smart infant teether project combining pressure sensing with a caregiver dashboard. The intended product would track chewing frequency, duration, and relative intensity, then help caregivers compare activity over time.
+
+Our current working hardware is a tabletop bench prototype. An Arduino Nano ESP32 reads a Tekscan FlexiForce A201 sensor and sends measurements to a local dashboard. The dashboard displays pressure activity, detects press events, and summarizes session count, duration, and relative intensity. Hand presses and controlled loads stand in for chewing during development.
+
+We are also developing a U-shaped design with a soft cover, an orange grip, and an external electronics compartment. The next sensing design uses one continuous pressure-sensitive film with four electrode regions to investigate approximate contact location across the cover. Its firmware and local dashboard are prepared; the complete physical sensing stack still needs assembly and testing.
+
+BiteBud does not currently measure pain, diagnose teething or illness, identify a particular tooth, or establish that chewing indicates a medical problem. Our prototypes are for tabletop demonstrations only and have not been validated for infant or in-mouth use.
+
+## How we built it
+
+### 1. Establish a real sensor-to-dashboard connection
+
+We began with an Arduino Nano ESP32, a FlexiForce A201 sensor, a breadboard, and a voltage-divider circuit. The sensor is powered from 3.3 V and read through an analog input. Firmware samples and smooths the readings, then sends them over local Wi-Fi to the dashboard API.
+
+The web stack uses React, JavaScript/TypeScript, CSS, Vite, Node.js, and Express. The interface turns incoming samples into a pressure trend and session metrics. Calibration and event thresholds help distinguish a sustained press from background noise.
+
+### 2. Calibrate under controlled conditions
+
+We recorded known loads using a small metal puck centered on the sensor. A cardboard puck produced inconsistent results because it compressed and shifted, so we replaced it. One separate 500 g hold gave a reading about 2% below its reference under that specific setup. This is one bench check, not evidence of 2% accuracy across different loads, materials, or real chewing.
+
+### 3. Design pressure sensing across the cover
+
+For the next version, we chose to investigate a single sheet of Velostat, a resistive film whose electrical behavior changes under pressure. One shared opposing electrode and four sensing electrodes provide four reading channels. The Nano reads those channels through A0-A3; a USB serial bridge is intended to carry the samples to the local dashboard.
+
+One continuous sheet does not automatically provide an exact bite coordinate. Pressure can spread through the cover, and electrical coupling can make neighboring regions respond. Our first target is repeatable identification of a broad region, with mixed contacts shown as ambiguous.
+
+### 4. Make the prototype reproducible
+
+We prepared firmware, an actual wiring schematic, a cut template, a parts/build guide, and a local pressure-map interface. The interface includes baseline and regional reference capture, raw readings, event timing, and separate hardware and simulation modes. Keeping simulation separate prevents a successful software demo from being mistaken for a successful physical sensor test.
+
+The four-region firmware compiles for the Nano ESP32. The local software passed 23 automated checks, a production build, and a browser simulation covering region response and event counting. These results verify software behavior; they do not verify the new material stack or its location accuracy.
+
+## Challenges we ran into
+
+**Reliable measurements.** Sensor response depends on how force is applied, the contact area, the backing, and the load-transfer layer. Calibration must match the actual assembly, and repeated trials matter more than a single promising reading.
+
+**Location sensing on a budget.** Covering a curved surface with individual packaged force sensors would add cost, wiring, and assembly work. Continuous film offers a simpler material approach, but introduces drift, pressure spreading, and neighboring-channel interference that we still need to measure.
+
+**Useful information.** A pressure spike is not the same as pain or even a confirmed chew. We need to validate event detection and ask caregivers which summaries would help them understand routines without creating more anxiety.
+
+**Infant product engineering.** A future usable teether needs appropriate materials, sealed electronics, durable construction, cleanability, and professional safety evaluation. A soft cover or attractive CAD model alone does not establish safety.
+
+**A credible scope.** We researched related products and prior inventions. Our current work focuses on an affordable sensing approach, transparent measurements, and clear caregiver information. Our differentiation and customer value still need evidence.
+
+## Accomplishments that we're proud of
+
+- Built a physical single-sensor bench prototype and streamed real measurements to a dashboard.
+- Documented the wiring, calibration process, and lessons from inconsistent loading conditions.
+- Created assembled and exploded CAD concept views so others can understand the proposed layout.
+- Prepared the next continuous-film, four-region firmware and local software, including a reproducible build guide.
+- Earned a Top 10 placement at a school-led competition and pitched to experts in IT, healthcare, and engineering.
+- Developed our ability to explain the problem, answer technical questions, and separate demonstrated results from future goals.
+
+## What we learned
+
+We learned that building a connected prototype requires the hardware, signal processing, interface, and explanation to agree. A reading is only meaningful when we understand how it was collected. We also learned that a technically interesting feature needs a clear caregiver benefit, and that related inventions are a reason to investigate our differences carefully.
+
+Working as a team taught us how to divide tasks, research alternatives, iterate on designs, and present our reasoning. Our next decisions will be guided by repeatable measurements and caregiver feedback.
+
+## What's next for BiteBud
+
+1. Assemble the continuous-film stack and test all four regions through the proposed soft cover.
+2. Repeat presses at known locations and loads; measure region classification, false events, missed events, timing, and drift.
+3. Improve electrode layout, backing, and calibration based on the results before adding more sensing regions.
+4. Interview caregivers and baby-care professionals, with permission, to find out whether chewing summaries answer a useful question. Early feedback can use drawings and tabletop demonstrations.
+5. Bring the website and demo into line with the teether's actual stage, with clear labels for real readings, simulated data, and planned features.
+6. Evaluate future baseline summaries and any AI layer only after we have useful data and a clear role for them. AI-generated interpretation is not a validated capability today.
+7. Seek professional guidance on oral materials, mechanical and electrical safety, cleaning, and relevant product requirements before considering infant use.
+
+Our immediate milestone is a convincing, repeatable tabletop demonstration of regional pressure sensing.
+
+## Demo and development notes
+
+The public website includes a concept app preview with example data. The public single-sensor dashboard shows live readings only while our demonstration hardware and bridge are connected; otherwise it may show a waiting state. The newer four-region dashboard is currently local development work and is not available on the public website.
+
+This project predates any future hackathon entry. For each event, we will disclose what existed beforehand and identify the work completed during that event rather than presenting the whole project as newly built.
+
+## AI assistance and attribution
+
+We used Codex to help develop code, draft documentation, and prepare prototype materials. Software checks and firmware compilation support the development process, while physical assembly, sensing performance, caregiver usefulness, and infant safety require separate validation. Concept renders are illustrations, not photographs of assembled or safety-tested hardware. The project's actual technologies include Arduino/C++, React, JavaScript/TypeScript, Node.js, Express, Vite, CSS, and Vercel hosting.
+
+IMAGE CAPTIONS
+1. Early bench prototype: pressure sensing for tabletop demonstrations.
+2. Assembled CAD concept: U-shaped cover, grip, and external electronics housing.
+3. Exploded CAD concept showing the proposed layers and electronics; not a finished product.
+
+EDITOR NOTES
+- The existing demo video and project links are preserved.
+- The page's previous claim of a Top 10 placement is retained. The ambiguous “1500+” denominator is omitted; verify the competition's name and participant count before adding a precise number.
+- Four-region software is described as local development, not a public feature.
+- No world-first, completed AI interpretation, clinical accuracy, or infant-safety claims are made.
+- The currently blank thumbnail would benefit from a clear existing CAD image plus a visible “concept” label.

@@ -1,0 +1,32 @@
+BiteBud demo script
+Suggested length: about three minutes. This is a recording plan, not a recording or an uploaded video. Use the original working single-sensor hardware unless the new regional assembly has actually been built and checked.
+
+Opening
+
+Hi, we're the team behind BiteBud. Our idea started when one of us saw how difficult it was for a parent to understand changes in her teething baby's behavior. We wanted to explore whether a teether could also help parents follow chewing routines.
+
+Show the actual bench setup
+
+This is our current working tabletop prototype. It uses a Tekscan FlexiForce pressure sensor connected to an Arduino Nano ESP32. We're using controlled hand presses here, not testing it with babies. The sensor sends readings to our local dashboard.
+
+Show a press and release clearly
+
+When we press the sensor, you can see the signal rise. When we release it, it falls again. The dashboard records the completed event and summarizes its duration and relative intensity. We'll do another press and hold it for longer so you can see the difference.
+
+Recording note: keep the sensor and screen visible, and verify the numbers change as described. Use the observed event counts and durations rather than reading out invented results. If using software simulation instead, say that clearly and do not show it as hardware data.
+
+Explain a design decision
+
+One thing we learned was that calibration depends on the physical setup. Our first cardboard loading piece moved and compressed. A small metal puck gave us a more consistent way to apply known loads. That helped us understand why the cover and backing will matter in the next build.
+
+Show the proposed design and label it as a concept
+
+This is the design we're working toward. The next sensing layer would use one continuous sheet with four electrode regions under the soft U-shaped cover. We have prepared its firmware, wiring, and local software, but the full sensing stack still needs physical testing. We want to find out how reliably it can identify a broad region and when nearby regions respond together.
+
+Explain AI assistance and prior work
+
+BiteBud is an existing project that we continued developing during this event period. The original sensor and dashboard came first. Our later work includes the regional sensing design, firmware, local interface, build materials, and clearer documentation. We used Codex to help with code, documentation, and concept images, and checked the software separately from the hardware. AI interpretation of infant chewing is not a validated feature today.
+
+Close
+
+Our next step is repeated bench testing through the proposed soft cover and feedback from parents about which summaries would actually help them. BiteBud is still a tabletop prototype, and we are not claiming it measures pain or is ready for infant use. Thanks for looking at our project.

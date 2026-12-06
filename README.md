@@ -35,7 +35,19 @@ Recommended first build:
 - Arduino Nano ESP32.
 - USB-C cable, breadboard, jumper wires, and a soft silicone/foam press pad.
 
-The firmware lives at:
+For demos, use the USB firmware (no Wi-Fi or `secrets.h` needed):
+
+```text
+firmware/bitebud_usb_sensor/bitebud_usb_sensor.ino
+```
+
+Upload it, leave the Nano plugged into the Mac, and run `npm run dev`. The dev
+script also starts `scripts/serial-bridge.js`, which finds the Nano's USB port,
+forwards each reading to `/api/readings`, and reconnects if the cable is
+unplugged. Set `BITEBUD_SERIAL=off` to skip the bridge, or
+`BITEBUD_SERIAL_PORT=/dev/cu.usbmodemXXXX` to pick a port.
+
+The original Wi-Fi firmware lives at:
 
 ```text
 firmware/bitebud_esp32_sensor/bitebud_esp32_sensor.ino

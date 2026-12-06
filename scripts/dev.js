@@ -11,6 +11,11 @@ const children = [
   })
 ];
 
+// Forward the USB-connected Nano's readings; set BITEBUD_SERIAL=off to skip.
+if (process.env.BITEBUD_SERIAL !== "off") {
+  children.push(spawn("node", ["scripts/serial-bridge.js"], { stdio: "inherit", env: process.env }));
+}
+
 function stopAll(signal) {
   for (const child of children) {
     if (!child.killed) child.kill(signal);
